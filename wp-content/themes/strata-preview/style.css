@@ -1,0 +1,449 @@
+/*
+Theme Name: Strata Preview (brand preview)
+Description: Child theme for the brand preview store (the demo store at https://mohammadsobhyselim-blip.github.io/muscle-zone-preview, shared through dev/bin/preview-link). All brand work for the preview goes here, so the Strata parent theme stays unchanged.
+Author: Strata Commerce
+Template: strata
+Version: 0.1.29
+Requires at least: 6.4
+Tested up to: 6.8
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: strata-preview
+*/
+
+/*
+ * Brand CSS, loaded after the parent's base.css on every page.
+ * Prefer the settings defaults in functions.php; use this file only for what
+ * settings can't express. Use logical properties (inline/block, start/end)
+ * so the Arabic (RTL) pages keep working, and never letter-space Arabic.
+ */
+
+/* Frame the wordmark within the original artwork's white canvas. */
+.header__logo .strata-preview-logo {
+	position: relative;
+	width: var(--logo-width-mobile);
+	max-width: 100%;
+	aspect-ratio: 642 / 224;
+	overflow: hidden;
+	vertical-align: middle;
+	direction: ltr;
+	mix-blend-mode: multiply;
+}
+
+.header__logo .strata-preview-logo img {
+	position: absolute;
+	inset-block-start: -125.9%;
+	inset-inline-start: -71.5%;
+	width: 249.22%;
+	max-width: none;
+}
+
+.header-transparent:not(.header-scrolled):not(:has(.menu-li.is-open, .menu-li:hover > .dropdown)) .strata-preview-logo {
+	border-radius: var(--rounded-input);
+	mix-blend-mode: normal;
+}
+
+@media (min-width: 1024px) {
+	.header__logo .strata-preview-logo {
+		width: var(--logo-width);
+	}
+}
+
+/* Keep icons centered when Strata applies an inline magnetic translation. */
+:is(.drawer__close, .button--close, .header__button, .social-icons__link, .product__share-link).is-magnet,
+:is(.drawer__close, .button--close, .header__button, .social-icons__link, .product__share-link) > .btn-text.is-magnet {
+	transform: none !important;
+}
+
+/* Keep the card text on the page surface and give product images a white backdrop. */
+.product-card {
+	background-color: transparent;
+}
+
+.product-page__media :is(.product-gallery__viewport, .product-gallery__slide, .product-gallery__thumb),
+.product-card__media > .media,
+.quick-view__gallery,
+.quick-add-form__media,
+.complementary__media,
+.horizontal-product__media,
+.mini-cart__media,
+.compare-table__product .media,
+.product-page__summary .variant-chip--swatch .variant-chip__media,
+.sticky-atc__image,
+.shop_table .product-thumbnail img,
+.wc-block-cart-item__image img,
+.wc-block-components-order-summary-item__image img {
+	background-color: #fff;
+}
+
+/* Give the product price, purchase controls, and details a clear hierarchy. */
+.product-page__summary {
+	gap: clamp(1rem, 1.55vw, 1.375rem);
+}
+
+.product-page__summary .product__title {
+	grid-column: 1 / -1;
+	line-height: 1.1;
+	overflow-wrap: anywhere;
+}
+
+.product-page__summary .product__price {
+	grid-column: 1;
+	grid-row: auto;
+	justify-self: start;
+}
+
+.product-page__summary .product__price .price {
+	color: rgb(var(--color-base-button));
+	font-size: clamp(1.375rem, 2vw, 1.875rem);
+	font-weight: 700;
+}
+
+.product-page__summary .product__price .price del {
+	color: rgb(var(--color-base-text));
+	font-weight: 500;
+}
+
+.product-page__summary > form.cart {
+	padding-block-start: var(--sp-4);
+	border-block-start: 1px solid rgb(var(--color-base-text) / .15);
+}
+
+.product-page__summary > form.cart:not(.variations_form),
+.product-page__summary .woocommerce-variation-add-to-cart {
+	gap: .625rem;
+}
+
+.product-page__summary form.cart .quantity--stepper {
+	width: clamp(5.75rem, 9vw, 7.25rem);
+	grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+	background: #fff;
+}
+
+.product-page__summary form.cart .product-form__buy-now {
+	background-color: #fff;
+}
+
+.product-page__summary .product-accordion {
+	border: 1px solid rgb(var(--color-base-text) / .15);
+	border-radius: var(--rounded-block);
+	background: #fff;
+}
+
+.product-page__summary .product-accordion__item:first-child {
+	border-block-start: 0;
+}
+
+.product-page__summary .product-accordion__item:last-child {
+	border-block-end: 0;
+}
+
+.product-page__summary .product-accordion__item[open] > .product-accordion__summary {
+	color: rgb(var(--color-base-button));
+	font-weight: 650;
+}
+
+/* The primary label stays white over both blue and navy. */
+[data-button-hover="standard"] :is(form.cart .single_add_to_cart_button:not([data-buy-now]), .wc-block-components-checkout-place-order-button, #place_order) {
+	color: rgb(var(--color-base-button-text));
+}
+
+[data-button-hover="standard"] :is(form.cart .single_add_to_cart_button:not([data-buy-now]), .wc-block-components-checkout-place-order-button, #place_order)::after {
+	border: 0;
+}
+
+/* WooCommerce adds a ring to checkout buttons even after a mouse click. */
+[data-button-hover="standard"] .wc-block-components-checkout-place-order-button.wc-block-components-button:not(.is-link):focus {
+	box-shadow: none;
+}
+
+[data-button-hover="standard"] .wc-block-components-checkout-place-order-button.wc-block-components-button:not(.is-link):focus-visible {
+	outline: 2px solid rgb(var(--color-keyboard-focus));
+	outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	[data-button-hover="standard"] :is(form.cart .single_add_to_cart_button:not([data-buy-now]), .wc-block-components-checkout-place-order-button, #place_order) {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+	}
+
+	[data-button-hover="standard"] :is(form.cart .single_add_to_cart_button:not([data-buy-now]), .wc-block-components-checkout-place-order-button, #place_order)::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset-block-start: -50%;
+		inset-inline-start: -25%;
+		width: 150%;
+		height: 200%;
+		border-radius: 50%;
+		background: rgb(var(--color-base-text));
+		transform: translateY(-76%);
+		transition: transform .6s ease;
+		pointer-events: none;
+	}
+
+	/* The checkout fill rests below the button so leaving retraces the entry. */
+	[data-button-hover="standard"] :is(.wc-block-components-checkout-place-order-button, #place_order)::before {
+		transform: translateY(76%);
+	}
+
+	[data-button-hover="standard"] :is(form.cart .single_add_to_cart_button:not([data-buy-now]), .wc-block-components-checkout-place-order-button, #place_order)[data-preview-fill="below"]::before {
+		transform: translateY(76%);
+		transition: none;
+	}
+
+	[data-button-hover="standard"] :is(form.cart .single_add_to_cart_button:not([data-buy-now]), .wc-block-components-checkout-place-order-button, #place_order)[data-preview-fill="filled"]:not(:disabled, .disabled, [aria-disabled="true"], [aria-busy="true"], .is-loading)::before,
+	[data-button-hover="standard"] :is(.wc-block-components-checkout-place-order-button, #place_order):hover:not(:disabled, .disabled, [aria-disabled="true"], [aria-busy="true"], .is-loading)::before {
+		transform: translateY(0);
+	}
+}
+
+/* Homepage campaign */
+.mz-home-hero {
+	margin-block-end: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.mz-home-hero__panel {
+	display: grid;
+	overflow: hidden;
+	border-radius: var(--rounded-block);
+	background-color: rgb(var(--color-base-text));
+	color: #fff;
+}
+
+.mz-home-hero__copy {
+	padding: clamp(1.5rem, 5.5vw, 5.25rem);
+	align-self: center;
+}
+
+.mz-home-hero__copy h1 {
+	margin: 0;
+	max-inline-size: 11ch;
+	font-size: clamp(2.5rem, 5.8vw, 5.75rem);
+	line-height: 1.02;
+	color: inherit;
+}
+
+.script-arabic .mz-home-hero__copy h1 {
+	max-inline-size: none;
+	line-height: 1.18;
+}
+
+.mz-home-hero__copy p {
+	margin-block: 1rem 1.5rem;
+	max-inline-size: 34ch;
+	color: rgb(255 255 255 / .9);
+	font-size: clamp(1rem, 1.3vw, 1.2rem);
+}
+
+.mz-home-hero__copy .button--primary {
+	--buttons-border-width: 0;
+}
+
+.mz-home-hero__copy .button:focus-visible {
+	outline-color: #fff;
+}
+
+.mz-home-hero__photo {
+	position: relative;
+	min-block-size: clamp(13.5rem, 62vw, 22rem);
+}
+
+.mz-home-hero__photo img {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	object-position: center 48%;
+}
+
+@media (min-width: 768px) {
+	.mz-home-hero__panel {
+		grid-template-columns: 43fr 57fr;
+		min-block-size: clamp(28rem, 43vw, 36rem);
+	}
+}
+
+/* All Max collection preview */
+:is(.term-all-max, .term-all-max-ar) .collection-banner:not(.collection-banner--image) .collection-banner__box {
+	--color-foreground: 255 255 255;
+	--color-border: 255 255 255 / .45;
+	inline-size: 100%;
+	min-inline-size: 0;
+	max-inline-size: none;
+	padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 5.5vw, 5.25rem);
+	border-radius: var(--rounded-block);
+	background-color: rgb(var(--color-base-text));
+	color: #fff;
+}
+
+:is(.term-all-max, .term-all-max-ar) .collection-banner__title {
+	margin-block-start: clamp(.75rem, 2vw, 1.5rem);
+	font-size: clamp(2.75rem, 5.8vw, 5.75rem);
+	color: inherit;
+}
+
+:is(.term-all-max, .term-all-max-ar).script-arabic .collection-banner__title {
+	line-height: 1.18;
+	letter-spacing: normal;
+}
+
+:is(.term-all-max, .term-all-max-ar) .collection--after-banner {
+	margin-block-start: 0;
+	padding-block-start: clamp(.5rem, 1.4vw, 1.25rem);
+}
+
+:is(.term-all-max, .term-all-max-ar) .collection__topbar {
+	border-block-end: 1px solid rgb(var(--color-base-text) / .12);
+}
+
+:is(.term-all-max, .term-all-max-ar) .collection__layout {
+	margin-block-start: clamp(1rem, 2vw, 2rem);
+}
+
+:is(.term-all-max, .term-all-max-ar) .facet-button {
+	--color-button-background: var(--color-base-button);
+	--color-button-border: var(--color-base-button);
+	--color-button-text: var(--color-base-button-text);
+	background-color: rgb(var(--color-button-background));
+}
+
+:is(.term-all-max, .term-all-max-ar) .collection__main .product-card__title {
+	-webkit-line-clamp: 3;
+}
+
+:is(.term-all-max, .term-all-max-ar) .collection__main .product-card .price {
+	--color-price: var(--color-base-button);
+}
+
+@media (min-width: 768px) {
+	:is(.term-all-max, .term-all-max-ar) .collection:not(.is-list-view) .card-grid:has(> li:nth-child(2):last-child) {
+		--card-grid-per-row: 2;
+	}
+
+	:is(.term-all-max, .term-all-max-ar) .collection:not(.is-list-view) .card-grid:has(> li:nth-child(2):last-child) .product-card__media > .media {
+		aspect-ratio: 16 / 10;
+	}
+}
+
+@media (min-width: 1280px) {
+	:is(.term-all-max, .term-all-max-ar) .collection__topbar .subcollections {
+		display: none;
+	}
+
+	:is(.term-all-max, .term-all-max-ar) .collection__topbar .subcollections-select {
+		display: flex;
+	}
+}
+
+/* Slow pages: the brand pin on the page colour (functions.php → strata_preview_loading_pin).
+   Only transform and opacity move, so it never delays the page. */
+.loading-bar { display: grid; place-items: center; background: rgb(var(--color-background)); }
+.mz-pin { width: 72px; height: auto; overflow: visible; transform-origin: 50% 100%; animation: mz-pin-drop .42s cubic-bezier(.2, .9, .3, 1.25) both; }
+.mz-pin__body { fill: #0864f7; }
+.mz-pin__bell { fill: #fff; transform-box: view-box; transform-origin: 38.5px 41.1px; animation: mz-pin-rep .8s .55s ease-in-out infinite alternate; }
+.mz-pin__plates { animation: mz-pin-plates .34s .1s cubic-bezier(.2, .9, .3, 1.3) both; }
+.mz-pin__plates--up { --mz-from: 7px; }
+@keyframes mz-pin-drop { from { transform: translateY(-22px) scale(.86); opacity: .35; } }
+@keyframes mz-pin-plates { from { transform: translateY(var(--mz-from, -7px)); } }
+@keyframes mz-pin-rep { to { transform: translateY(-3px) rotate(-8deg); } }
+
+/* Shop All: the approved gym-mat banner behind the header and title (functions.php adds
+   .mz-shop-all and the see-through header). --mz-h is the photo's height; it starts --mz-top
+   below the page's top and fades into the mat behind the header, so the icons stay readable.
+   Phones crop the empty side of the photo, so the title sits beside the products as on desktop.
+   It is not mirrored for Arabic, because that would reverse the labels. */
+.mz-shop-all .collection-banner {
+	--mz-mat: #090d15;
+	--mz-h: 42vw;
+	--mz-top: 40px;
+	--mz-header: 82px;
+	--mz-shade: linear-gradient(var(--mz-mat) var(--mz-top), rgb(9 13 21 / .72) calc(var(--mz-top) + 24px), transparent calc(var(--mz-top) + 72px));
+	--color-foreground: 255 255 255;
+	--color-border: 255 255 255 / .5;
+	display: flex; align-items: center;
+	height: calc(var(--mz-h) + var(--mz-top) + 14px); /* The product list overlaps the last 16px. */
+	color: #fff;
+	background:
+		var(--mz-shade),
+		url("assets/shop-banner-small.webp") calc(100% + var(--mz-h) * .09) var(--mz-top) / auto var(--mz-h) no-repeat,
+		var(--mz-mat);
+}
+.mz-shop-all .collection-banner .collection-banner__box { padding-block: var(--mz-header) 14px; }
+.mz-shop-all .collection-banner :is(.breadcrumb, .breadcrumb a, .collection-banner__title) { color: #fff; }
+/* The logo with white lettering, until the header gets its own background. */
+.mz-shop-all .header-transparent:not(.header-scrolled):not(:has(.menu-li.is-open, .menu-li:hover > .dropdown)) .strata-preview-logo {
+	border-radius: 0;
+	background: url("assets/muscle-zone-logo-white.webp") center / 100% 100% no-repeat;
+}
+.mz-shop-all .header-transparent:not(.header-scrolled):not(:has(.menu-li.is-open, .menu-li:hover > .dropdown)) .strata-preview-logo img { opacity: 0; }
+/* The dark logo is cut out of its white canvas, and the header's background appears at once,
+   so no white box or dark icons show over the photo when scrolling starts. */
+.mz-shop-all .header__logo .strata-preview-logo {
+	mix-blend-mode: normal;
+	-webkit-mask: url("assets/muscle-zone-logo-white.webp") center / 100% 100% no-repeat;
+	mask: url("assets/muscle-zone-logo-white.webp") center / 100% 100% no-repeat;
+}
+.mz-shop-all .header-transparent .header::before { transition: none; }
+@media (max-width: 767.98px) {
+	.mz-shop-all .collection-banner__title { margin-block-start: 10px; font-size: 40px; }
+	[dir="rtl"] .mz-shop-all .collection-banner__title { font-size: 38px; }
+}
+@media (max-width: 479.98px) {
+	.mz-shop-all .collection-banner__title { margin-block-start: 6px; font-size: 28px; }
+	/* Arabic: products on the left, the mat carries on under the title. */
+	[dir="rtl"] .mz-shop-all .collection-banner {
+		--mz-h: 41vw;
+		background:
+			var(--mz-shade),
+			linear-gradient(to right, transparent calc(var(--mz-h) * 1.6), var(--mz-mat) calc(var(--mz-h) * 1.92)),
+			url("assets/shop-banner-small.webp") calc(var(--mz-h) * -1.09) var(--mz-top) / auto var(--mz-h) no-repeat,
+			var(--mz-mat);
+	}
+	[dir="rtl"] .mz-shop-all .collection-banner__title { margin-block-start: 2px; font-size: 26px; }
+}
+/* Small phones: a little smaller, so the title stays clear of the products. */
+@media (max-width: 374.98px) {
+	.mz-shop-all .collection-banner { --mz-h: 39vw; }
+	[dir="rtl"] .mz-shop-all .collection-banner { --mz-h: 38vw; }
+}
+@media (min-width: 480px) {
+	.mz-shop-all .collection-banner {
+		--mz-h: clamp(192px, 40vw, 300px);
+		height: calc(var(--mz-h) + var(--mz-top));
+		background:
+			var(--mz-shade),
+			linear-gradient(to right, rgb(9 13 21 / .82), rgb(9 13 21 / .6) 28%, transparent 46%),
+			url("assets/shop-banner.webp") 100% var(--mz-top) / auto var(--mz-h) no-repeat,
+			var(--mz-mat);
+	}
+	.mz-shop-all .collection-banner .collection-banner__box { padding-block: var(--mz-header) 0; }
+	/* Arabic: products move to the left, the mat carries on to the right under the title. */
+	[dir="rtl"] .mz-shop-all .collection-banner {
+		background:
+			var(--mz-shade),
+			linear-gradient(to right, transparent calc(var(--mz-h) * 1.5), var(--mz-mat) calc(var(--mz-h) * 1.92)),
+			url("assets/shop-banner.webp") calc(var(--mz-h) * -1.054) var(--mz-top) / auto var(--mz-h) no-repeat,
+			var(--mz-mat);
+	}
+}
+@media (min-width: 768px) {
+	.mz-shop-all .collection-banner { --mz-h: 300px; }
+}
+/* Desktop: the photo fills the banner up to the page's top. */
+@media (min-width: 1024px) {
+	.mz-shop-all .collection-banner {
+		--mz-h: clamp(342px, calc(27vw + 40px), 640px);
+		--mz-top: 0px;
+		--mz-shade: linear-gradient(rgb(9 13 21 / .9), rgb(9 13 21 / .74) 90px, transparent 180px);
+	}
+	html:not([dir="rtl"]) .mz-shop-all .collection-banner { background-size: auto, auto, cover, auto; background-position: 0 0, 0 0, 100% 50%, 0 0; }
+}
+/* Tablets: a smaller Arabic title, clear of the products. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+	[dir="rtl"] .mz-shop-all .collection-banner__title { font-size: 56px; }
+}

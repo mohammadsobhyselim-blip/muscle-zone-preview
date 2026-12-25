@@ -1,0 +1,110 @@
+/* Strata Offers. Uses the Strata theme's colours when they are there, plain ones otherwise. */
+.strata-set, .strata-steps, .strata-upgrade, .strata-bump, .strata-offers-saved {
+	--so-text: rgb(var(--color-foreground, 23 23 23));
+	--so-soft: rgb(var(--color-foreground, 23 23 23) / .75);
+	--so-line: rgb(var(--color-foreground, 23 23 23) / .16);
+	--so-accent: rgb(var(--color-base-button, 23 23 23));
+	--so-accent-text: rgb(var(--color-base-button-text, 255 255 255));
+	--so-radius: var(--rounded-card, 12px);
+	color: var(--so-text);
+}
+.strata-set del, .strata-steps del, .strata-bump del { color: var(--so-soft); font-weight: 400; }
+.strata-set ins, .strata-upgrade ins { text-decoration: none; }
+
+/* Quantity steps */
+.strata-steps { flex: 1 0 100%; width: 100%; min-width: 0; margin: 0 0 1rem; padding: 0; border: 0; }
+.strata-steps__title { margin: 0 0 .5rem; padding: 0; font-weight: 600; }
+.strata-steps__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: .5rem; }
+.strata-steps__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: .15rem;
+	margin: 0;
+	padding: .7rem .8rem;
+	border: 1px solid var(--so-line);
+	border-radius: calc(var(--so-radius) * .75);
+	cursor: pointer;
+	transition: border-color .2s, box-shadow .2s;
+}
+.strata-steps__card:hover { border-color: var(--so-soft); }
+.strata-steps__card:has(input:checked) { border-color: var(--so-accent); box-shadow: inset 0 0 0 1px var(--so-accent); }
+.strata-steps__card:has(input:focus-visible) { outline: 2px solid var(--so-accent); outline-offset: 2px; }
+.strata-steps__qty { font-weight: 600; }
+.strata-steps__off { color: var(--so-accent); font-size: .875em; font-weight: 600; }
+.strata-steps__price { font-size: .875em; color: var(--so-soft); }
+.strata-steps__note { margin: .5rem 0 0; font-size: .875em; color: var(--so-soft); }
+
+/* Bigger size */
+.strata-upgrade {
+	display: flex;
+	align-items: center;
+	gap: .85rem;
+	margin-block: 1rem;
+	padding: .7rem .85rem;
+	border: 1px solid var(--so-line);
+	border-radius: var(--so-radius);
+	text-decoration: none;
+	transition: border-color .2s;
+}
+.strata-upgrade:hover { border-color: var(--so-accent); }
+.strata-upgrade img { flex: none; width: 3.5rem; height: 3.5rem; object-fit: contain; }
+.strata-upgrade__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.strata-upgrade__label { color: var(--so-accent); font-size: .875em; font-weight: 600; }
+.strata-upgrade__price { font-weight: 600; }
+
+/* Sets */
+.strata-set__title { margin: 0 0 1rem; }
+.strata-set__items { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.strata-set__item { display: flex; gap: .9rem; align-items: center; min-width: 0; transition: opacity .2s; }
+.strata-set__item.is-off { opacity: .55; }
+.strata-set__media { position: relative; flex: none; width: 5.5rem; aspect-ratio: 1; padding: .35rem; border-radius: calc(var(--so-radius) * .75); background: rgb(var(--color-placeholder, 245 245 245)); }
+.strata-set__media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.strata-set__qty { position: absolute; inset-block-start: .3rem; inset-inline-end: .3rem; padding: .1rem .45rem; border-radius: 99px; background: var(--so-accent); color: var(--so-accent-text); font-size: .8rem; font-weight: 600; }
+.strata-set__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
+.strata-set__pick { display: inline-flex; align-items: center; gap: .45rem; margin: 0; font-size: .875em; cursor: pointer; }
+.strata-set__pick input, .strata-bump__box { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--so-accent); }
+.strata-set__name { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+a.strata-set__name:hover { text-decoration: underline; }
+.strata-set__price { font-weight: 600; }
+.strata-set__select { width: 100%; max-width: 16rem; min-height: 2.5rem; }
+.strata-set__buy { display: flex; flex-direction: column; gap: .85rem; margin-top: 1.25rem; }
+.strata-set__total { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; margin: 0; }
+.strata-set__label { flex-basis: 100%; font-size: .875em; color: var(--so-soft); }
+.strata-set__total strong { font-size: 1.5rem; line-height: 1.2; }
+.strata-set__save { flex-basis: 100%; color: var(--so-accent); font-weight: 600; }
+.strata-set__button { width: 100%; }
+.strata-set__error { margin: 0; color: #b3261e; }
+.strata-set [hidden] { display: none; }
+
+.strata-set--together { margin-block: clamp(1.5rem, 4vw, 3rem); padding: clamp(1.1rem, 3vw, 2rem); border: 1px solid var(--so-line); border-radius: var(--rounded-block, 16px); }
+.strata-set--together .strata-set__title { font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
+.strata-set--bundle { margin-block: 1.25rem; }
+.strata-set--bundle .strata-set__title { font-size: 1.1rem; }
+
+@media (min-width: 990px) {
+	.strata-set--together .strata-set__body { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem; align-items: center; }
+	.strata-set--together .strata-set__items { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+	.strata-set--together .strata-set__item { flex-direction: column; align-items: stretch; align-self: start; }
+	.strata-set--together .strata-set__media { width: 100%; max-width: 13rem; }
+	.strata-set--together .strata-set__buy { margin-top: 0; }
+}
+
+/* Side cart */
+.mini-cart__price ins, .woocommerce-cart-form ins, .woocommerce-checkout-review-order ins { text-decoration: none; }
+.strata-offers-saved { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 .5rem; color: var(--so-accent); font-weight: 600; }
+
+/* Checkout add-on */
+#order_review .strata-bump.strata-bump { margin-inline: 0; }
+.strata-bump.strata-bump { margin: 1rem; padding: .85rem 1rem; border: 1px dashed var(--so-accent); border-radius: var(--so-radius); }
+.strata-bump__title { margin: 0 0 .5rem; font-weight: 600; }
+.strata-bump__row { display: flex; align-items: center; gap: .75rem; margin: 0; cursor: pointer; }
+.strata-bump__row[aria-busy="true"] { opacity: .6; }
+.strata-bump__box { flex: none; }
+.strata-bump img { flex: none; width: 3.5rem; height: 3.5rem; object-fit: contain; }
+.strata-bump__name { flex: 1; min-width: 0; }
+.strata-bump__price { display: flex; flex-direction: column; align-items: flex-end; }
+
+@media (prefers-reduced-motion: reduce) {
+	.strata-set__item, .strata-steps__card, .strata-upgrade { transition: none; }
+}
