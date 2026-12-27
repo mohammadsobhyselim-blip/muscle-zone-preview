@@ -3,7 +3,7 @@ Theme Name: Strata Preview (brand preview)
 Description: Child theme for the brand preview store (the demo store at https://mohammadsobhyselim-blip.github.io/muscle-zone-preview, shared through dev/bin/preview-link). All brand work for the preview goes here, so the Strata parent theme stays unchanged.
 Author: Strata Commerce
 Template: strata
-Version: 0.1.31
+Version: 0.1.32
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -489,6 +489,15 @@ body.mz-shop-all.mz-category .collection-banner__description { display: none; }
 	body.mz-shop-all.mz-category .collection-banner__description { display: block; margin-block-start: 16px; }
 }
 @media (min-width: 1024px) {
-	body.mz-shop-all.mz-category .collection-banner { --mz-h: clamp(342px, calc(27.1vw + 40px), 640px); }
-	body.mz-shop-all.mz-category .collection-banner__box { max-width: 56%; }
+	/* The photo is a little larger than the banner, so the products reach further into the empty
+	   mat. The shade only covers the strips in the mat under the title. */
+	body.mz-shop-all.mz-category .collection-banner {
+		--mz-h: clamp(360px, calc(30vw + 48px), 700px);
+		background:
+			var(--mz-shade),
+			linear-gradient(to var(--mz-to), rgb(9 13 21 / .8) 20%, transparent 50%),
+			var(--mz-photo) var(--mz-side) 85% / max(100%, calc(var(--mz-h) * 4.2)) auto no-repeat,
+			var(--mz-mat);
+	}
+	body.mz-shop-all.mz-category .collection-banner__box { max-width: 52%; }
 }
