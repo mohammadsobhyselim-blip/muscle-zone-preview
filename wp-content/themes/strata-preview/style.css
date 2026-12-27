@@ -3,7 +3,7 @@ Theme Name: Strata Preview (brand preview)
 Description: Child theme for the brand preview store (the demo store at https://mohammadsobhyselim-blip.github.io/muscle-zone-preview, shared through dev/bin/preview-link). All brand work for the preview goes here, so the Strata parent theme stays unchanged.
 Author: Strata Commerce
 Template: strata
-Version: 0.1.32
+Version: 0.1.33
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -266,6 +266,96 @@ Text Domain: strata-preview
 		grid-template-columns: 43fr 57fr;
 		min-block-size: clamp(28rem, 43vw, 36rem);
 	}
+}
+
+/* Hero slides: two campaign banners, then the panel above. The banners' shape (1600 x 590)
+   sets the height on wider screens; every slide stretches to the tallest one. */
+.mz-home-hero__track {
+	position: relative; /* Keeps the hidden slides from widening the page. */
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 100%;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+	border-radius: var(--rounded-block);
+}
+.mz-home-hero__track::-webkit-scrollbar { display: none; }
+.mz-home-hero__slide { display: grid; min-inline-size: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+
+.mz-promo {
+	--mz-promo-bg: #00226f;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: var(--rounded-block);
+	background-color: var(--mz-promo-bg);
+	color: #fff;
+	text-decoration: none;
+}
+.mz-promo--favourites { --mz-promo-bg: #00368a; }
+.mz-promo:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.mz-promo__media { position: relative; display: block; }
+.mz-promo__media img { display: block; inline-size: 100%; block-size: auto; }
+.mz-promo__copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; justify-content: center; padding: .5rem 1.5rem 1.75rem; }
+.mz-promo__offer { margin-block-end: .5rem; font-size: 1rem; }
+.mz-promo__offer strong { color: #ffe100; font-weight: 800; }
+.mz-promo__title { font-size: clamp(2rem, 9.4vw, 3.25rem); font-weight: 400; line-height: 1.08; }
+.mz-promo__title strong { display: block; font-weight: 800; }
+.script-arabic .mz-promo__title { line-height: 1.3; }
+.mz-promo__button {
+	margin-block-start: 1.25rem;
+	padding: .7rem 1.6rem;
+	border: 1px solid rgb(255 255 255 / .55);
+	border-radius: 999px;
+	background-color: rgb(255 255 255 / .2);
+	font-weight: 700;
+	line-height: 1.3;
+	transition: background-color .2s, color .2s;
+}
+@media (hover: hover) { .mz-promo:hover .mz-promo__button { background-color: #fff; color: #00226f; } }
+
+.mz-home-hero__controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-block-start: .5rem; }
+.mz-home-hero__arrows { display: flex; justify-content: flex-end; }
+.mz-home-hero__control { display: inline-grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; justify-self: start; }
+.mz-home-hero__control:disabled { opacity: .35; cursor: default; }
+.mz-home-hero__control[aria-pressed="false"] .icon-play, .mz-home-hero__control[aria-pressed="true"] .icon-pause { display: none; }
+.mz-home-hero__dots { display: flex; grid-column: 2; }
+.mz-home-hero__arrows { grid-column: 3; }
+.mz-home-hero__dot { display: grid; place-items: center; inline-size: 1.75rem; block-size: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.mz-home-hero__dot::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 99px; background-color: rgb(var(--color-foreground) / .35); transition: inline-size .2s, background-color .2s; }
+.mz-home-hero__dot.is-active::before { inline-size: 22px; background-color: rgb(var(--color-foreground)); }
+.no-js .mz-home-hero__controls { display: none; }
+
+@media (max-width: 767.98px) {
+	/* The picture melts into the colour behind the words. */
+	.mz-promo__media::after { content: ""; position: absolute; inset: auto 0 0; block-size: 30%; background: linear-gradient(transparent, var(--mz-promo-bg)); }
+}
+@media (min-width: 768px) {
+	.mz-promo__media, .mz-promo__media img { block-size: 100%; }
+	.mz-promo__media img { object-fit: cover; }
+	/* The empty part of both pictures is on the right, in English and in Arabic. */
+	.mz-promo__copy { position: absolute; inset-block: 0; left: 58%; right: 3%; padding: 0; }
+	.mz-promo--favourites .mz-promo__copy { left: 67%; }
+	.mz-promo__offer { font-size: clamp(.95rem, 1.5vw, 1.6rem); }
+	.mz-promo__title { font-size: clamp(1.6rem, 4vw, 4.5rem); }
+	.mz-promo--favourites .mz-promo__title { font-size: clamp(1.35rem, 2.9vw, 3.4rem); }
+	.mz-promo__button { margin-block-start: clamp(.75rem, 1.6vw, 1.75rem); font-size: clamp(.9rem, 1.2vw, 1.25rem); }
+	.mz-home-hero__panel { min-block-size: 0; }
+	.mz-home-hero__copy { padding-block: clamp(1rem, 2vw, 2.5rem); }
+	.mz-home-hero__copy h1 { font-size: clamp(2rem, 4.7vw, 5.25rem); }
+	.mz-home-hero__copy p { margin-block: .75rem 1.1rem; }
+	.mz-home-hero__photo { min-block-size: 0; }
+}
+@media (min-width: 1024px) {
+	/* The finished artwork already shows the words. */
+	.mz-promo--artwork .mz-promo__copy { inset: 0 auto auto 0; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 /* All Max collection preview */
