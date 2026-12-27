@@ -3,7 +3,7 @@ Theme Name: Strata Preview (brand preview)
 Description: Child theme for the brand preview store (the demo store at https://mohammadsobhyselim-blip.github.io/muscle-zone-preview, shared through dev/bin/preview-link). All brand work for the preview goes here, so the Strata parent theme stays unchanged.
 Author: Strata Commerce
 Template: strata
-Version: 0.1.37
+Version: 0.1.38
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -200,6 +200,9 @@ Text Domain: strata-preview
 		transform: translateY(0);
 	}
 }
+
+/* The menu icon's lines start from the reading side: right in Arabic. */
+[dir="rtl"] .icon-hamburger { transform: scaleX(-1); }
 
 /* Homepage campaign */
 .mz-home-hero {
