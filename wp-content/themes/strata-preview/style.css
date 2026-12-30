@@ -3,7 +3,7 @@ Theme Name: Strata Preview (brand preview)
 Description: Child theme for the brand preview store (the demo store at https://mohammadsobhyselim-blip.github.io/muscle-zone-preview, shared through dev/bin/preview-link). All brand work for the preview goes here, so the Strata parent theme stays unchanged.
 Author: Strata Commerce
 Template: strata
-Version: 0.1.38
+Version: 0.1.43
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -369,6 +369,16 @@ Text Domain: strata-preview
 @media (max-width: 767.98px) {
 	/* The picture melts into the colour behind the words. */
 	.mz-promo__media::after { content: ""; position: absolute; inset: auto 0 0; block-size: 30%; background: linear-gradient(transparent, var(--mz-promo-bg)); }
+	/* A compact hero: the tallest slide sets the height, so all three are trimmed alike. */
+	.mz-promo__media img { aspect-ratio: 16 / 9; object-fit: cover; }
+	.mz-promo__copy { padding-block: .25rem 3rem; }
+	.mz-promo__button { margin-block-start: 1rem; }
+	.mz-home-hero__copy { padding-block: 1.25rem 1.125rem; }
+	.mz-home-hero__copy h1 { font-size: 2.125rem; }
+	.mz-home-hero__copy p { margin-block: .625rem 1rem; }
+	.mz-home-hero__photo { min-block-size: clamp(11.5rem, 49vw, 20rem); }
+	.mz-home-hero__photo img { object-position: center 26%; }
+	.mz-home-hero__photo::after { content: ""; position: absolute; inset: auto 0 0; block-size: 40%; background: linear-gradient(transparent, rgb(8 12 22 / .75) 80%); }
 }
 @media (min-width: 768px) {
 	.mz-promo__media, .mz-promo__media img { block-size: 100%; }
@@ -627,3 +637,54 @@ body.mz-shop-all.mz-category .collection-banner__description { display: none; }
 	}
 	body.mz-shop-all.mz-category .collection-banner__box { max-width: 52%; }
 }
+
+/* Homepage "Shop by category": a square photo with its title over the calm, dark bottom.
+   Phones show three cards and part of the fourth. */
+.home .category-list { --carousel-gap: 10px; grid-auto-columns: calc((100% - 3 * var(--carousel-gap)) / 3.4); }
+.home .category-card--card { position: relative; display: block; height: auto; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 14px; background: #080c14; color: #fff; }
+.home .category-card--card .category-card__media { border-radius: 0; background: #080c14; }
+.home .category-card__media img { width: 100%; height: 100%; padding: 0; object-fit: cover; mix-blend-mode: normal; }
+.home .category-card__media::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, #080c14); pointer-events: none; }
+.home .category-card__body { position: absolute; z-index: 1; inset: auto 0 0; align-items: flex-end; justify-content: center; margin: 0; padding: 0 5px 8px; text-align: center; }
+.home .category-card__text { display: block; }
+.home .category-card__name { display: block; margin: 0; font-size: 12px; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+[dir="rtl"] .home .category-card__name { line-height: 1.35; letter-spacing: 0; }
+.home .category-card__count, .home .category-card__body .icon { display: none; }
+@media (min-width: 600px) {
+	.home .category-list { --carousel-gap: 16px; grid-auto-columns: calc((100% - 3 * var(--carousel-gap)) / 3.5); }
+	.home .category-card--card { aspect-ratio: 1; border-radius: 16px; }
+	.home .category-card__body { align-items: center; justify-content: space-between; padding: 0 18px 16px; text-align: start; }
+	.home .category-card__name { font-size: clamp(17px, 1.5vw, 22px); }
+	.home .category-card__body .icon { display: block; box-sizing: border-box; width: 34px; height: 34px; margin: 0; padding: 9px; border-radius: 50%; background: #075ee5; color: #fff; }
+}
+@media (min-width: 1280px) { .home .category-list { grid-auto-columns: calc((100% - 4 * var(--carousel-gap)) / 5); } }
+@media (max-width: 359.98px) { .home .category-card__name { font-size: 10.5px; } }
+@media (max-width: 359.98px) { [dir="rtl"] .home .category-card__name { font-size: 9.5px; } }
+
+/* Side cart: half-price accessories (cart-addons.php)
+   ------------------------------------------------------------------------ */
+/* Rows keep their full height; without this the drawer squeezes the box when it is full. */
+.mini-cart__scroll { grid-auto-rows: max-content; }
+.mz-addons { display: grid; grid-template: max-content max-content / minmax(0, 1fr); gap: 10px; padding-block: 12px; border-radius: 16px; background: #dce6f7; color: #17345d; }
+.mz-addons__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-inline: 14px; }
+.mz-addons__title { margin: 0; font-family: var(--font-body-family); font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.mz-addons__badge { flex: none; padding: 3px 10px; border-radius: 999px; background: #075ee5; color: #fff; font-size: .8125rem; font-weight: 700; line-height: 1.4; }
+.mz-addons__list { display: flex; gap: 8px; margin: 0; padding: 0; padding-inline: 14px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 14px; scrollbar-width: none; }
+.mz-addons__list::-webkit-scrollbar { display: none; }
+.mz-addons__item { display: grid; flex: 0 0 252px; grid-template-columns: 56px minmax(0, 1fr) 44px; grid-template-rows: 1fr auto; align-items: center; gap: 2px 10px; padding: 10px; border-radius: 12px; background: #fff; scroll-snap-align: start; }
+.mz-addons__item:only-child { flex: 1 1 auto; }
+.mz-addons__media { grid-row: 1 / 3; height: 64px; }
+.mz-addons__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mz-addons__name { display: -webkit-box; align-self: end; overflow: hidden; color: inherit; font-size: .8125rem; font-weight: 500; line-height: 1.3; text-decoration: none; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.mz-addons__name:hover { text-decoration: underline; }
+.mz-addons__price { display: flex; flex-wrap: wrap; grid-column: 2; align-items: baseline; align-self: start; gap: 0 6px; margin: 0; font-size: .75rem; line-height: 1.4; }
+.mz-addons__price strong { color: #075ee5; font-size: .875rem; }
+.mz-addons__add { display: inline-flex; grid-row: 1 / 3; grid-column: 3; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #075ee5; color: #fff; cursor: pointer; transition: background-color .2s; }
+.mz-addons__add:hover { background: #17345d; }
+.mz-addons__add[aria-busy="true"] { opacity: .6; pointer-events: none; }
+.mz-addons :focus-visible { outline: 2px solid #17345d; outline-offset: 2px; }
+.mz-addons__list:focus-visible { outline-offset: -2px; }
+
+/* The round "x" pointer over a drawer's backdrop goes away with the drawer or menu. */
+html:not(:has(.drawer[open], .menu-li.is-open, .menu-li.has-dropdown:hover)) .mouse-cursor.active,
+html:not(:has(.drawer[open], .menu-li.is-open, .menu-li.has-dropdown:hover)) .mouse-cursor.active .icon { width: 0; height: 0; }
